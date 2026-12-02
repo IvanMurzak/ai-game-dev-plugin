@@ -169,9 +169,8 @@ Gotchas:
 - **A modal dialog blocks the editor**: calls time out although the editor runs (`compile` exits
   18). `dialog` lists it, `dialog --press "<button>"` answers it.
 - **Domain reload**: after a script change or entering Play Mode, calls fail for a few seconds
-  (HTTP 5xx, connection refused). Run `wait-for-ready` and retry; it is not a failure.
-- **Old code keeps running until the reload ends**: enter Play Mode or test new code only after
-  `compile` succeeds.
+  (HTTP 5xx, connection refused). Run `wait-for-ready` and retry; it is not a failure. Until the
+  reload ends the old code runs, so enter Play Mode or test new code only after `compile` succeeds.
 - **`screenshot-game-view` returns the last frame the Game View drew**: stale while paused or
   unfocused. Check `editor | select isPlaying isPaused` first, and trust RQL state over the image.
 - **Tools removed in 1.0** (`assets-refresh`, `editor-application-*`, `gameobject-*`, …) are RQL

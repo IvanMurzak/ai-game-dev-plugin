@@ -143,6 +143,41 @@ npx -y unity-mcp-cli@latest exec --path "C:/Games/MyGame" "UnityEngine.Applicati
   check or scripted edit. With no editor open it starts a **headless** one and keeps it warm
   (quits after 300 s idle); `close --owned-only "<path>"` stops only an editor the CLI started.
 
+## While building: compile, test, query, unblock
+
+Use these instead of writing your own batch-mode or window-search scripts:
+
+```bash
+npx -y unity-mcp-cli@latest compile "C:/Games/MyGame"                  # do the scripts compile? (exit 6: errors)
+npx -y unity-mcp-cli@latest test    "C:/Games/MyGame" --mode PlayMode  # batch-mode tests (exit 8: failures)
+npx -y unity-mcp-cli@latest rql --path "C:/Games/MyGame" 'editor | select isPlaying isPaused isCompiling'
+npx -y unity-mcp-cli@latest dialog  "C:/Games/MyGame"                  # modal dialogs; --press "<button>" answers one
+```
+
+- **`compile`** is the proof that a C# change builds: it refreshes assets, waits for the compile and
+  the domain reload, and prints errors as `file(line,col)` (`--strict`: warnings fail too). It
+  starts a headless editor when none runs.
+- **`test`** runs `-runTests` in its own batch-mode editor (`--filter`, `--category`,
+  `--assembly`), so it stops with `PROJECT_OPEN` while the editor has the project open: `close` it,
+  or run the tests inside it with `run-tool tests-run`.
+- **`rql`** reads or changes scenes, objects, assets and editor state (`--schema` lists the
+  sources; a query ending in `set` / `call` changes and saves, `--dry-run` previews). The MCP tools
+  `rql-query` / `rql-mutate` take the same queries.
+
+Gotchas:
+
+- **A modal dialog blocks the editor**: calls time out although the editor runs (`compile` exits
+  18). `dialog` lists it, `dialog --press "<button>"` answers it.
+- **Domain reload**: after a script change or entering Play Mode, calls fail for a few seconds
+  (HTTP 5xx, connection refused). Run `wait-for-ready` and retry; it is not a failure.
+- **Old code keeps running until the reload ends**: enter Play Mode or test new code only after
+  `compile` succeeds.
+- **`screenshot-game-view` returns the last frame the Game View drew**: stale while paused or
+  unfocused. Check `editor | select isPlaying isPaused` first, and trust RQL state over the image.
+- **Tools removed in 1.0** (`assets-refresh`, `editor-application-*`, `gameobject-*`, …) are RQL
+  now: `editor | call RefreshAssets()`, `editor | set isPlaying = true`
+  ([full table](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/default-mcp-tools.md)).
+
 ## One-shot summary
 
 ```bash

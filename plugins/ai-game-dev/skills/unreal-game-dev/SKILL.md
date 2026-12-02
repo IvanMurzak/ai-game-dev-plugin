@@ -153,6 +153,25 @@ npx -y unreal-mcp-cli@latest exec -p "C:/Games/MyGame" "unreal.SystemLibrary.get
   (saves and quits after 300 s idle); `close --owned-only "<path>"` stops only an editor the CLI
   started.
 
+## While building: compile, query, unblock
+
+Use these instead of writing your own UnrealBuildTool or window-search scripts:
+
+```bash
+npx -y unreal-mcp-cli@latest compile "C:/Games/MyGame"   # UnrealBuildTool, no editor; file:line:col diagnostics
+npx -y unreal-mcp-cli@latest rql -p "C:/Games/MyGame" 'actors | where Label starts-with "Tree" | count'
+npx -y unreal-mcp-cli@latest dialog -p "C:/Games/MyGame" # modal dialogs; --press "<button>" answers one
+```
+
+- **`compile`** is the proof that C++ builds (`--strict`: warnings fail too). It saves and closes
+  a headless editor the CLI started; any other open editor stops it with `PROJECT_OPEN` (it would
+  fight Live Coding): `close` that editor first.
+- **`rql`** reads or changes levels, actors, components and assets (`--schema` lists the sources;
+  `rql --help` has recipes); prefer it to Python `exec` for scene edits. Edits stay unsaved until
+  `editor | call SaveAll()`.
+- **A modal dialog blocks the editor**: calls time out although it runs. `dialog` lists it,
+  `dialog --press "<button>"` answers it.
+
 ## One-shot summary
 
 ```bash

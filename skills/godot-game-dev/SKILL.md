@@ -145,15 +145,16 @@ Use these instead of writing your own headless-Godot scripts:
 
 ```bash
 npx -y godot-cli@latest check "C:/Games/MyGame"        # headless import + C# build + GDScript load check
-npx -y godot-cli@latest rql --path "C:/Games/MyGame" 'nodes | where name starts-with "Tree" | count'
+npx -y godot-cli@latest rql --path "C:/Games/MyGame" 'editor | call OpenScene("res://main.tscn"); nodes | count'
 npx -y godot-cli@latest run-script res://tools/smoke.gd --path "C:/Games/MyGame"   # headless; exit 0 only on quit(0)
 ```
 
 - **`check`** is the proof that a change builds and loads (`--strict`: warnings fail too). It
   refuses while an editor has the project open (`--allow-open` overrides; they may fight over
   `.godot/`).
-- **`rql`** reads or changes scenes, nodes and resources (`--schema` lists the sources; a query
-  ending in `set` / `call` changes the editor). It starts a headless editor when none answers.
+- **`rql`** reads or changes scenes, nodes and resources (`--schema` lists the sources). `nodes`
+  is the open scene only; scene edits stay unsaved until `editor | call SaveScene()`. It starts a
+  headless editor when none answers.
 
 ## One-shot summary
 

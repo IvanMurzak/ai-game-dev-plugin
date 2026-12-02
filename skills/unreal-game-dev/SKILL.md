@@ -164,9 +164,11 @@ npx -y unreal-mcp-cli@latest dialog -p "C:/Games/MyGame" # modal dialogs; --pres
 ```
 
 - **`compile`** is the proof that C++ builds (`--strict`: warnings fail too). It saves and closes
-  an editor the CLI started for the project first.
+  a headless editor the CLI started; any other open editor stops it with `PROJECT_OPEN` (it would
+  fight Live Coding): `close` that editor first.
 - **`rql`** reads or changes levels, actors, components and assets (`--schema` lists the sources;
-  `rql --help` has recipes); prefer it to Python `exec` for scene edits.
+  `rql --help` has recipes); prefer it to Python `exec` for scene edits. Edits stay unsaved until
+  `editor | call SaveAll()`.
 - **A modal dialog blocks the editor**: calls time out although it runs. `dialog` lists it,
   `dialog --press "<button>"` answers it.
 

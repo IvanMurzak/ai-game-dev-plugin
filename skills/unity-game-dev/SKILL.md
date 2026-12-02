@@ -171,8 +171,8 @@ Gotchas:
 - **Domain reload**: after a script change or entering Play Mode, calls fail for a few seconds
   (HTTP 5xx, connection refused). Run `wait-for-ready` and retry; it is not a failure. Until the
   reload ends the old code runs, so enter Play Mode or test new code only after `compile` succeeds.
-- **`screenshot-game-view` returns the last frame the Game View drew**: stale while paused or
-  unfocused. Check `editor | select isPlaying isPaused` first, and trust RQL state over the image.
+- **`screenshot-game-view`** (hidden by default: `run-tool screenshot-game-view`) returns the last
+  frame the Game View drew: stale while paused or unfocused. Check `editor | select isPlaying isPaused` first, and trust RQL state over the image.
 - **Tools removed in 1.0** (`assets-refresh`, `editor-application-*`, `gameobject-*`, …) are RQL
   now: `editor | call RefreshAssets()`, `editor | set isPlaying = true`
   ([full table](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/default-mcp-tools.md)).

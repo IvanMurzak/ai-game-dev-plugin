@@ -18,6 +18,8 @@ npx -y godot-cli@latest <command> [args]     # <command> --help shows every flag
 
 ## Prerequisites (check first)
 
+- **A terminal on the user's own computer.** In a cloud sandbox (a remote agent) the editor cannot run:
+  use the MCP tools of an editor that is already connected, or tell the user to run this at their desk.
 - **Node.js 20.19+ or 22.12+** — `node --version`.
 - **Godot 4.x, .NET build** — the Godot-MCP addon is C#, so use the **.NET (Mono)** editor, not the
   standard build. The CLI finds it via `GODOT_BIN`, `PATH`, or common install folders; otherwise
@@ -107,6 +109,7 @@ engine's tools directly (create nodes, edit scenes, wire signals, etc.):
 # Pick the id of the agent you are running as (writes the file shown):
 #   claude-code -> .mcp.json        codex  -> .codex/config.toml
 #   cursor      -> .cursor/mcp.json gemini -> .gemini/settings.json
+#   antigravity -> ~/.gemini/config/mcp_config.json
 npx -y godot-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"
 ```
 
@@ -167,7 +170,7 @@ npx -y godot-cli@latest close          "C:/Games/MyGame"
 npx -y godot-cli@latest open           "C:/Games/MyGame" --mode Cloud
 npx -y godot-cli@latest wait-for-ready "C:/Games/MyGame"
 npx -y godot-cli@latest status         "C:/Games/MyGame"
-npx -y godot-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"   # claude-code | codex | cursor | gemini
+npx -y godot-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"   # claude-code | codex | cursor | gemini | antigravity
 npx -y godot-cli@latest setup-skills <agent-id> "C:/Games/MyGame"
 ```
 

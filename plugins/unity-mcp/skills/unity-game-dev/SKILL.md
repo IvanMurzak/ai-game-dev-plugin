@@ -18,6 +18,8 @@ npx -y unity-mcp-cli@latest <command> [args]     # <command> --help shows every 
 
 ## Prerequisites (check first)
 
+- **A terminal on the user's own computer.** In a cloud sandbox (a remote agent) the editor cannot run:
+  use the MCP tools of an editor that is already connected, or tell the user to run this at their desk.
 - **Node.js 20.19+ or 22.12+** — `node --version`.
 - **Unity Hub + a Unity Editor** (e.g. Unity 6). `create-project` and `install-unity` locate Unity
   Hub and install it if it is missing. No editor yet? See step 0.
@@ -111,6 +113,7 @@ engine's tools directly (create GameObjects, edit scenes, attach components, etc
 # Pick the id of the agent you are running as (writes the file shown):
 #   claude-code -> .mcp.json        codex  -> .codex/config.toml
 #   cursor      -> .cursor/mcp.json gemini -> .gemini/settings.json
+#   antigravity -> ~/.gemini/config/mcp_config.json
 npx -y unity-mcp-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"
 ```
 
@@ -188,7 +191,7 @@ npx -y unity-mcp-cli@latest close          "C:/Games/MyGame"
 npx -y unity-mcp-cli@latest open           "C:/Games/MyGame"
 npx -y unity-mcp-cli@latest wait-for-ready "C:/Games/MyGame"
 npx -y unity-mcp-cli@latest status         "C:/Games/MyGame"
-npx -y unity-mcp-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"   # claude-code | codex | cursor | gemini
+npx -y unity-mcp-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"   # claude-code | codex | cursor | gemini | antigravity
 npx -y unity-mcp-cli@latest setup-skills <agent-id> "C:/Games/MyGame"
 ```
 

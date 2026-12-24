@@ -6,7 +6,7 @@
 //   It is also copied into plugins/ai-game-dev/skills/ (the OpenAI plugin-directory package).
 // - The root assets/logo.png is copied into each plugin (Cursor and OpenAI need a logo inside it).
 // - Every "version" (catalog entries, plugin manifests, gemini-extension.json and
-//   plugins/ai-game-dev/plugin.json) must be the same, and each engine plugin's root plugin.json
+//   both manifests of plugins/ai-game-dev) must be the same, and each engine plugin's root plugin.json
 //   (Agent Plugins standard) mirrors its Cursor manifest.
 //
 //   node scripts/sync-skills.mjs            # write the copies
@@ -90,7 +90,9 @@ for (const engine of ENGINES) {
     }
   }
 }
-versions.set(join(OPENAI_PLUGIN, 'plugin.json'), readJson(join(OPENAI_PLUGIN, 'plugin.json')).version);
+for (const rel of [join(OPENAI_PLUGIN, 'plugin.json'), join(OPENAI_PLUGIN, '.antigravity-plugin', 'plugin.json')]) {
+  versions.set(rel, readJson(rel).version);
+}
 versions.set('gemini-extension.json', readJson('gemini-extension.json').version);
 
 const distinct = new Set(versions.values());

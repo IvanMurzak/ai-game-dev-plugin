@@ -11,7 +11,7 @@ Maintenance utilities for the `ai-game-dev-plugin` marketplace. Dependency-free,
 - `assets/logo.png` is copied into each `plugins/<engine>-mcp/assets/` and into
   `plugins/ai-game-dev/assets/` (Cursor and OpenAI need the logo inside the plugin).
 - Every `version` (catalog entries, plugin manifests, `gemini-extension.json`,
-  `plugins/ai-game-dev/plugin.json`) must match.
+  both manifests of `plugins/ai-game-dev/`) must match.
 
 ```bash
 node scripts/sync-skills.mjs          # write the copies
@@ -29,7 +29,8 @@ Upload that file in the OpenAI Plugins dashboard.
 
 It checks the listing limits, review test cases, icons, the single OAuth MCP server, forbidden keys
 (credentials, reviewer instructions, hooks) and secrets, and runs `sync-skills.mjs --check`; each
-problem is reported by field. Only git-tracked and untracked-but-not-ignored files are packed.
+problem is reported by field. Only git-tracked and untracked-but-not-ignored files are packed,
+without the Google Antigravity files that share the folder.
 
 ```bash
 node scripts/build-openai-zip.mjs --check                                 # validate only
@@ -40,3 +41,16 @@ node scripts/build-openai-zip.mjs --demo-url https://youtu.be/<recording>  # val
 refuses to run until it gets a real HTTPS URL. `--demo-url` writes the URL into the packaged
 `plugin.json` only. Reviewer credentials never go into the package: enter them in the dashboard's
 **Review details** form.
+
+## The Google Antigravity Marketplace package
+
+`plugins/ai-game-dev/` is also the Antigravity plugin: `.antigravity-plugin/plugin.json` (listing),
+`mcp_config.json` (the same server), `README.md` (shown before install), plus the shared skills and logo.
+Check it with the Antigravity CLI:
+
+```bash
+agy plugin validate plugins/ai-game-dev
+```
+
+Two warnings are expected, both about files for other agents (`mcp.json` and the root `plugin.json`).
+Keep the server name short: tools are called `mcp_<plugin>_<server>_<tool>`, at most 64 characters.

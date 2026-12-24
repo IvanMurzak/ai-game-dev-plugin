@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ai-game-dev",
+  "displayName": "AI Game Developer",
+  "version": "0.4.0",
+  "description": "Work in your own open Unity, Unreal Engine or Godot editor: inspect and edit scenes, write and build scripts, and take screenshots.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Describe the scene that is open in my game editor.",
+    "Add a green sphere above the ground and show me a screenshot.",
+    "Write a script that makes the cube spin, attach it and build."
+  ],
+  "author": {
+    "name": "Ivan Murzak",
+    "url": "https://ai-game.dev"
+  },
+  "homepage": "https://ai-game.dev",
+  "repository": "https://github.com/IvanMurzak/ai-game-dev-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "gamedev",
+    "unity",
+    "unreal-engine",
+    "godot",
+    "mcp",
+    "ai"
+  ]
+}

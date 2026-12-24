@@ -1,11 +1,12 @@
 ---
 name: unity-game-dev
-description: Use when the user wants to create, set up, or open a Unity project with AI, install the Unity-MCP plugin or its extensions, sign in to ai-game.dev, connect the editor, or wire your coding agent (Claude Code, Codex, Cursor, Gemini CLI) to Unity's MCP tools. Drives unity-mcp-cli end to end.
+description: Use when the user wants to create, set up, or open a Unity project with AI, install the Unity-MCP plugin or its extensions, sign in to ai-game.dev, connect the editor, or wire your coding agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) to Unity's MCP tools. Drives unity-mcp-cli end to end.
 ---
 
 # Unity — AI Game Dev runbook
 
-This skill teaches your AI coding assistant (Claude Code, Codex, Cursor or Gemini CLI) to drive **Unity** fully
+This skill teaches your AI coding assistant (Claude Code, Codex, Cursor, Gemini CLI or
+Antigravity) to drive **Unity** fully
 automatically through the `unity-mcp-cli` npm package. The goal: take the user from nothing to a
 running Unity Editor that is **connected to [ai-game.dev](https://ai-game.dev)** so the AI can
 build the game for them.
@@ -18,6 +19,8 @@ npx -y unity-mcp-cli@latest <command> [args]     # <command> --help shows every 
 
 ## Prerequisites (check first)
 
+- **A terminal on the user's own computer.** In a cloud sandbox (a remote agent) the editor cannot run:
+  use the MCP tools of an editor that is already connected, or tell the user to run this at their desk.
 - **Node.js 20.19+ or 22.12+** — `node --version`.
 - **Unity Hub + a Unity Editor** (e.g. Unity 6). `create-project` and `install-unity` locate Unity
   Hub and install it if it is missing. No editor yet? See step 0.
@@ -104,6 +107,9 @@ running.**
 
 ### 6. Wire your AI assistant to the project's MCP tools
 
+Skip this step if you already have the ai-game.dev editor tools (`list_engine_instances`), for example
+from the AI Game Developer plugin.
+
 Register the project's MCP server with the assistant you are running as, so it can call the
 engine's tools directly (create GameObjects, edit scenes, attach components, etc.):
 
@@ -111,12 +117,16 @@ engine's tools directly (create GameObjects, edit scenes, attach components, etc
 # Pick the id of the agent you are running as (writes the file shown):
 #   claude-code -> .mcp.json        codex  -> .codex/config.toml
 #   cursor      -> .cursor/mcp.json gemini -> .gemini/settings.json
+#   antigravity -> ~/.gemini/config/mcp_config.json and ~/.gemini/antigravity/mcp_config.json
 npx -y unity-mcp-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"
 ```
 
 The config is pinned to this project and, in Cloud mode, carries a project key (`--oauth` writes a
 URL-only config instead; `--list` shows every agent id). The assistant loads it on its next session
 start in the project folder.
+
+Antigravity's config is shared by all projects on the computer and holds one project per engine: run
+`setup-mcp` again when you switch to another project.
 
 ### 7. Generate the project's skills (recommended)
 
@@ -126,7 +136,7 @@ npx -y unity-mcp-cli@latest setup-skills <agent-id> "C:/Games/MyGame"
 
 The Unity plugin generates skills for the tools this project actually has (engine version,
 installed extensions) and writes them where your agent reads skills: `.claude/skills`,
-`.agents/skills`, `.cursor/skills` or `.gemini/skills` (needs the running editor). This runbook only gets the
+`.agents/skills`, `.cursor/skills`, `.gemini/skills` or `.agent/skills` (Antigravity) (needs the running editor). This runbook only gets the
 project connected; those generated skills teach you the engine's tools in depth.
 
 ## Optional: extensions and `exec`
@@ -188,7 +198,7 @@ npx -y unity-mcp-cli@latest close          "C:/Games/MyGame"
 npx -y unity-mcp-cli@latest open           "C:/Games/MyGame"
 npx -y unity-mcp-cli@latest wait-for-ready "C:/Games/MyGame"
 npx -y unity-mcp-cli@latest status         "C:/Games/MyGame"
-npx -y unity-mcp-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"   # claude-code | codex | cursor | gemini
+npx -y unity-mcp-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"   # claude-code | codex | cursor | gemini | antigravity
 npx -y unity-mcp-cli@latest setup-skills <agent-id> "C:/Games/MyGame"
 ```
 

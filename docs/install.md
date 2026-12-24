@@ -60,6 +60,18 @@ your ai-game.dev account, plus the three engine runbooks. It reaches the editors
 signed in to the same account. It is not listed in the directory yet; once it is, install it from
 there. Building the upload ZIP: [`scripts/README.md`](../scripts/README.md).
 
+## Google Antigravity
+
+The same [`plugins/ai-game-dev`](../plugins/ai-game-dev) folder is the package for the Google Antigravity
+Marketplace. It is not listed there yet. Until it is, install it from a clone of this repository:
+
+```bash
+agy plugin install ./plugins/ai-game-dev
+```
+
+Then open `/mcp` in Antigravity and choose **Authenticate**. This works in Antigravity on your computer;
+Remote Agents (Google's cloud) load only plugins from the Marketplace.
+
 ## First prompt
 
 > _"Make a new Unity game and connect it to ai-game.dev."_

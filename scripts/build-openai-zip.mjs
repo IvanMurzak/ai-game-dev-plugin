@@ -20,6 +20,8 @@ import { deflateRawSync } from 'node:zlib';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pluginRoot = join(repoRoot, 'plugins', 'ai-game-dev');
+// Google Antigravity Marketplace files that share the folder; they are not part of the OpenAI package.
+const ANTIGRAVITY_FILES = /^(\.antigravity-plugin\/|mcp_config\.json$|README\.md$)/;
 const PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
 const MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
 const FORBIDDEN_KEYS = new Set(['test_credentials', 'reviewer_instructions', 'clientSecret', 'apps', 'hooks']);
@@ -131,6 +133,7 @@ const readJson = (rel) => {
 const lsFiles = spawnSync('git', ['ls-files', '-z', '-co', '--exclude-standard', '--', '.'], { cwd: pluginRoot, encoding: 'utf8' });
 if (lsFiles.status !== 0) fail(`git ls-files failed: ${lsFiles.stderr || lsFiles.error?.message}`);
 const files = [...new Set(lsFiles.stdout.split('\0').filter(Boolean))]
+  .filter((name) => !ANTIGRAVITY_FILES.test(name))
   .map((name) => join(pluginRoot, name))
   .filter((abs) => existsSync(abs)); // drop tracked files deleted in the working tree
 if (!files.length) fail('git ls-files found no files in plugins/ai-game-dev (is it ignored or outside the repo?)');

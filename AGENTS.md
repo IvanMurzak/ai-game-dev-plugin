@@ -14,7 +14,8 @@ in, and opening the editor, automatically.
 
 It targets **Claude Code, Codex, Cursor and Gemini CLI** from one source tree. A separate package,
 `plugins/ai-game-dev/`, is the **OpenAI plugin directory** submission (ChatGPT and Codex): one remote
-MCP connection to `https://ai-game.dev/mcp` (OAuth) plus the three runbooks.
+MCP connection to `https://ai-game.dev/mcp` (OAuth) plus the three runbooks. The same folder is the
+**Google Antigravity Marketplace** package.
 
 ## Layout
 
@@ -36,6 +37,9 @@ plugins/<engine>-mcp/
 plugins/ai-game-dev/                       # OpenAI plugin-directory package (not in the catalogs)
   plugin.json                              # Agent Plugins manifest + extensions.com.openai (listing, review)
   mcp.json                                 # the one remote MCP server, OAuth via Dynamic Client Registration
+  .antigravity-plugin/plugin.json          # Google Antigravity manifest (Marketplace listing)
+  mcp_config.json                          # the same MCP server for Antigravity
+  README.md                                # Antigravity Marketplace page; not in the OpenAI ZIP
   skills/<engine>-game-dev/SKILL.md        # GENERATED copies of the three runbooks
   assets/logo.png                          # GENERATED copy of the root assets/logo.png
 scripts/sync-skills.mjs                    # regenerates the skill copies, checks versions
@@ -52,7 +56,7 @@ Where new files go:
   marketplace catalogs and in the `ENGINES` list of `scripts/sync-skills.mjs`.
 - Everything under `plugins/<engine>-mcp/` ships to users; keep repo-only notes out of it.
 - A release bumps every `version` (catalog entries, plugin manifests, `gemini-extension.json`,
-  `plugins/ai-game-dev/plugin.json`); `sync-skills.mjs --check` fails if one is missed.
+  both manifests of `plugins/ai-game-dev/`); `sync-skills.mjs --check` fails if one is missed.
 - OpenAI listing text, review test cases and release notes: `plugins/ai-game-dev/plugin.json`, then
   `node scripts/build-openai-zip.mjs --check` (build details: `scripts/README.md`). Never put
   reviewer credentials or instructions there; they go in the OpenAI dashboard.
@@ -76,7 +80,7 @@ Where new files go:
 ## The one thing that differs per agent
 
 The runbooks are agent-neutral except the agent id in the **wire-MCP** and **skills** steps
-(`claude-code`, `codex`, `cursor`, `gemini`); see those steps in each runbook.
+(`claude-code`, `codex`, `cursor`, `gemini`, `antigravity`); see those steps in each runbook.
 
 ## Flow rules
 

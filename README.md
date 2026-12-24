@@ -63,7 +63,7 @@ itself when you ask to create, set up or open a project for its engine.
    once per machine.
 4. **Restart** the editor (close, then open) so it picks up the sign-in and connects.
 5. **Verify** the editor is ready and connected. The agent does not report success before that.
-6. **Wire MCP**: `setup-mcp <agent-id>` (`claude-code`, `codex`, `cursor` or `gemini`) registers the
+6. **Wire MCP**: `setup-mcp <agent-id>` (`claude-code`, `codex`, `cursor`, `gemini` or `antigravity`) registers the
    project's tools with your agent, so it can build the game: scenes, objects, scripts, tests and
    screenshots.
 

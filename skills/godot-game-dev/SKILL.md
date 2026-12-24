@@ -1,11 +1,12 @@
 ---
 name: godot-game-dev
-description: Use when the user wants to create, set up, or open a Godot project with AI, install the Godot-MCP addon or its extensions, sign in to ai-game.dev, connect the editor, or wire your coding agent (Claude Code, Codex, Cursor, Gemini CLI) to Godot's MCP tools. Drives godot-cli end to end.
+description: Use when the user wants to create, set up, or open a Godot project with AI, install the Godot-MCP addon or its extensions, sign in to ai-game.dev, connect the editor, or wire your coding agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) to Godot's MCP tools. Drives godot-cli end to end.
 ---
 
 # Godot — AI Game Dev runbook
 
-This skill teaches your AI coding assistant (Claude Code, Codex, Cursor or Gemini CLI) to drive **Godot** fully
+This skill teaches your AI coding assistant (Claude Code, Codex, Cursor, Gemini CLI or
+Antigravity) to drive **Godot** fully
 automatically through the `godot-cli` npm package. The goal: take the user from nothing to a
 running Godot Editor that is **connected to [ai-game.dev](https://ai-game.dev)** so the AI can
 build the game for them.
@@ -102,6 +103,9 @@ succeeded until `wait-for-ready` passes and `status` shows the editor running.**
 
 ### 6. Wire your AI assistant to the project's MCP tools
 
+Skip this step if you already have the ai-game.dev editor tools (`list_engine_instances`), for example
+from the AI Game Developer plugin.
+
 Register the project's MCP server with the assistant you are running as, so it can call the
 engine's tools directly (create nodes, edit scenes, wire signals, etc.):
 
@@ -109,13 +113,16 @@ engine's tools directly (create nodes, edit scenes, wire signals, etc.):
 # Pick the id of the agent you are running as (writes the file shown):
 #   claude-code -> .mcp.json        codex  -> .codex/config.toml
 #   cursor      -> .cursor/mcp.json gemini -> .gemini/settings.json
-#   antigravity -> ~/.gemini/config/mcp_config.json
+#   antigravity -> ~/.gemini/config/mcp_config.json and ~/.gemini/antigravity/mcp_config.json
 npx -y godot-cli@latest setup-mcp <agent-id> "C:/Games/MyGame"
 ```
 
 The config is pinned to this project and, in Cloud mode, carries a project key (`--oauth` writes a
 URL-only config instead; `--list` shows every agent id). The assistant loads it on its next session
 start in the project folder.
+
+Antigravity's config is shared by all projects on the computer and holds one project per engine: run
+`setup-mcp` again when you switch to another project.
 
 ### 7. Generate the project's skills (recommended)
 
@@ -125,7 +132,7 @@ npx -y godot-cli@latest setup-skills <agent-id> "C:/Games/MyGame"
 
 The Godot plugin generates skills for the tools this project actually has (engine version,
 installed extensions) and writes them where your agent reads skills: `.claude/skills`,
-`.agents/skills`, `.cursor/skills` or `.gemini/skills` (no editor needed). This runbook only gets the
+`.agents/skills`, `.cursor/skills`, `.gemini/skills` or `.agent/skills` (Antigravity) (no editor needed). This runbook only gets the
 project connected; those generated skills teach you the engine's tools in depth.
 
 ## Optional: extensions and `exec`

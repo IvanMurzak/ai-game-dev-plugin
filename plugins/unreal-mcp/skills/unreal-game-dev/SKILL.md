@@ -1,11 +1,12 @@
 ---
 name: unreal-game-dev
-description: Use when the user wants to create, set up, or open an Unreal Engine project with AI, install the Unreal-MCP plugin or its extensions, sign in to ai-game.dev, connect the editor, or wire your coding agent (Claude Code, Codex, Cursor, Gemini CLI) to Unreal's MCP tools. Drives unreal-mcp-cli end to end.
+description: Use when the user wants to create, set up, or open an Unreal Engine project with AI, install the Unreal-MCP plugin or its extensions, sign in to ai-game.dev, connect the editor, or wire your coding agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) to Unreal's MCP tools. Drives unreal-mcp-cli end to end.
 ---
 
 # Unreal Engine — AI Game Dev runbook
 
-This skill teaches your AI coding assistant (Claude Code, Codex, Cursor or Gemini CLI) to drive **Unreal
+This skill teaches your AI coding assistant (Claude Code, Codex, Cursor, Gemini CLI or
+Antigravity) to drive **Unreal
 Engine** fully automatically through the `unreal-mcp-cli` npm package. The goal: take the user
 from nothing to a running Unreal Editor that is **connected to [ai-game.dev](https://ai-game.dev)**
 so the AI can build the game for them.
@@ -116,6 +117,9 @@ the user setup succeeded until `wait-for-ready` passes.**
 
 ### 6. Wire your AI assistant to the project's MCP tools
 
+Skip this step if you already have the ai-game.dev editor tools (`list_engine_instances`), for example
+from the AI Game Developer plugin.
+
 Register the project's MCP server with the assistant you are running as, so it can call the
 engine's tools directly (spawn actors, edit the level, run Blueprints, etc.):
 
@@ -123,13 +127,16 @@ engine's tools directly (spawn actors, edit the level, run Blueprints, etc.):
 # Pick the id of the agent you are running as (writes the file shown):
 #   claude-code -> .mcp.json        codex  -> .codex/config.toml
 #   cursor      -> .cursor/mcp.json gemini -> .gemini/settings.json
-#   antigravity -> ~/.gemini/config/mcp_config.json
+#   antigravity -> ~/.gemini/config/mcp_config.json and ~/.gemini/antigravity/mcp_config.json
 npx -y unreal-mcp-cli@latest setup-mcp <agent-id> -p "C:/Games/MyGame"
 ```
 
 The config is pinned to this project and, in Cloud mode, carries a project key (`--oauth` writes a
 URL-only config instead; `--dry-run` prints it; `--list` shows every agent id). The assistant loads
 it on its next session start in the project folder.
+
+Antigravity's config is shared by all projects on the computer and holds one project per engine: run
+`setup-mcp` again when you switch to another project.
 
 ### 7. Generate the project's skills (Claude Code only, optional)
 
